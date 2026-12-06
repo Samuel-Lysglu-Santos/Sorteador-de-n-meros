@@ -3,8 +3,10 @@ function sortear() {
     let de = parseInt(document.getElementById("de").value);
     let ate = parseInt(document.getElementById("ate").value);
 
+    let numero = obterNumerosAleatorios(de, ate);
+    alert(numero);
+}
 
-    alert(`Quantidade: ${quantidade}`);
-    alert(`Do número: ${de}`);
-    alert(`Até o número: ${ate}`);
+function obterNumerosAleatorios(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;  
 }
