@@ -4,9 +4,7 @@ function sortear() {
     let ate = parseInt(document.getElementById("ate").value);
 
     let numeros = obterNumerosAleatorios(de, ate, quantidade);
-    alert("Números sorteados: " + numeros.join(", "));
-    listaDeNumerosSorteados = numeros;
-    exibirNumerosSorteados();
+    exibirNumerosSorteados(numeros);
 }
 
 function obterNumerosAleatorios(min, max, quantidade) {
@@ -24,15 +22,16 @@ function obterNumerosAleatorios(min, max, quantidade) {
     return resultado;
 }
 
-let listaDeNumerosSorteados = [];
-function exibirNumerosSorteados() {
-  let campo = document.getElementById("resultado");
-  campo.innerHTML = "Números sorteados: " + listaDeNumerosSorteados.join(", ");
+// Exemplo selecionando o label que está dentro da div 'resultado'
+let textoResultado = document.querySelector('#resultado label');
+// Removido: textoResultado.textContent = `Números sorteados: ${sorteados}`;
+function exibirNumerosSorteados(listaDeNumerosSorteados = []) {
+  let campo = document.querySelector('#resultado label');
 
-   if (listaDeNumerosSorteados.length === 0) {
-    campo.innerHTML = 'Nenhum número sorteado ainda.';
+  if (listaDeNumerosSorteados.length === 0) {
+    campo.textContent = 'Nenhum número sorteado ainda.';
   } else {
     // O join(', ') junta os itens do array separados por vírgula e espaço
-    campo.innerHTML = `Números sorteados: ${listaDeNumerosSorteados.join(', ')}`;
+    campo.textContent = `Números sorteados: ${listaDeNumerosSorteados.join(', ')}`;
   }
 }
