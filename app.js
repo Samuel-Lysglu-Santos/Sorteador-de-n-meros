@@ -4,16 +4,20 @@ function sortear() {
     let ate = parseInt(document.getElementById("ate").value);
 
     let numeros = obterNumerosAleatorios(de, ate, quantidade);
-    alert(numeros.join(", "));
+    alert("Números sorteados: " + numeros.join(", "));
 }
 
 function obterNumerosAleatorios(min, max, quantidade) {
     let resultado = [];
-
-    for (let i = 0; i < quantidade; i++) {
-        resultado.push(Math.floor(Math.random() * (max - min + 1)) + min);
-        sorteados.push(resultado[i]);
+    if (quantidade > (max - min + 1)) {
+        alert("Quantidade de números solicitada é maior do que o intervalo disponível.");
+        return resultado;
     }
-
+    while (resultado.length < quantidade) {
+        let numero = Math.floor(Math.random() * (max - min + 1)) + min;
+        if (!resultado.includes(numero)) {
+            resultado.push(numero);
+        }
+    }
     return resultado;
-} 
+}
