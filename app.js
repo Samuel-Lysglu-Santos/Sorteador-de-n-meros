@@ -12,6 +12,7 @@ function obterNumerosAleatorios(min, max, quantidade) {
 
     for (let i = 0; i < quantidade; i++) {
         resultado.push(Math.floor(Math.random() * (max - min + 1)) + min);
+        sorteados.push(resultado[i]);
     }
 
     return resultado;
