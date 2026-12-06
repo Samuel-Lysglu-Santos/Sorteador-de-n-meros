@@ -1,3 +1,9 @@
+function iniciarSorteador() {
+    document.getElementById("video-abertura").pause();
+    document.getElementById("abertura").hidden = true;
+    document.getElementById("sorteador").hidden = false;
+}
+
 function sortear() {
     let quantidade = parseInt(document.getElementById("quantidade").value);
     let de = parseInt(document.getElementById("de").value);
