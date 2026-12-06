@@ -3,10 +3,16 @@ function sortear() {
     let de = parseInt(document.getElementById("de").value);
     let ate = parseInt(document.getElementById("ate").value);
 
-    let numero = obterNumerosAleatorios(de, ate);
-    alert(numero);
+    let numeros = obterNumerosAleatorios(de, ate, quantidade);
+    alert(numeros.join(", "));
 }
 
-function obterNumerosAleatorios(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;  
-}
+function obterNumerosAleatorios(min, max, quantidade) {
+    let resultado = [];
+
+    for (let i = 0; i < quantidade; i++) {
+        resultado.push(Math.floor(Math.random() * (max - min + 1)) + min);
+    }
+
+    return resultado;
+} 
