@@ -8,6 +8,10 @@ test("iniciarSorteador hides the opening and reveals the sorter", () => {
     const elements = {
         abertura: { hidden: false },
         sorteador: { hidden: true },
+        quantidade: { value: "" },
+        de: { value: "" },
+        ate: { value: "" },
+        "btn-reiniciar": { disabled: true },
         "video-abertura": {
             paused: false,
             pause() {

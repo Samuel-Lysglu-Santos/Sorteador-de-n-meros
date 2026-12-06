@@ -4,6 +4,14 @@ function iniciarSorteador() {
     document.getElementById("sorteador").hidden = false;
 }
 
+function reiniciar() {
+    document.getElementById("quantidade").value = "";
+    document.getElementById("de").value = "";
+    document.getElementById("ate").value = "";
+    exibirNumerosSorteados([]);
+    alterarStatusBotao();
+}
+
 function sortear() {
     let quantidade = parseInt(document.getElementById("quantidade").value);
     let de = parseInt(document.getElementById("de").value);
@@ -28,6 +36,9 @@ function obterNumerosAleatorios(min, max, quantidade) {
     return resultado;
 }
 
+alterarStatusBotao();
+
+
 // Exemplo selecionando o label que está dentro da div 'resultado'
 let textoResultado = document.querySelector('#resultado label');
 // Removido: textoResultado.textContent = `Números sorteados: ${sorteados}`;
@@ -40,4 +51,20 @@ function exibirNumerosSorteados(listaDeNumerosSorteados = []) {
     // O join(', ') junta os itens do array separados por vírgula e espaço
     campo.textContent = `Números sorteados: ${listaDeNumerosSorteados.join(', ')}`;
   }
+}
+
+function alterarStatusBotao() {
+    let botao = document.getElementById("btn-reiniciar");
+    if(botao.classList.contains("botao-desabilitado")) {
+        botao.classList.remove("botao-desabilitado");
+        botao.classList.add("botao-habilitado");
+    }   else {
+        botao.classList.remove("botao-habilitado");
+        botao.classList.add("botao-desabilitado");
+    }
+    if (document.getElementById("quantidade").value === "" || document.getElementById("de").value === "" || document.getElementById("ate").value === "") {
+        botao.disabled = true;
+    } else {
+        botao.disabled = false;
+    }
 }

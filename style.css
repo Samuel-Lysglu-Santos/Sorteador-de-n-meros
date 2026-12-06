@@ -171,9 +171,9 @@ h1 span {
     transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-.container__botao:hover,
-.container__botao-desabilitado:hover,
-.abertura__botao:hover {
+.container__botao:hover:not(:disabled),
+.container__botao-desabilitado:hover:not(:disabled),
+.abertura__botao:hover:not(:disabled) {
     background: #195E37;
     border-color: #FFE07D;
     color: #FFFDF5;
@@ -181,9 +181,9 @@ h1 span {
     box-shadow: 0 7px 14px rgba(0, 0, 0, 0.4), 0 0 12px rgba(212, 175, 55, 0.4);
 }
 
-.container__botao:active,
-.container__botao-desabilitado:active,
-.abertura__botao:active {
+.container__botao:active:not(:disabled),
+.container__botao-desabilitado:active:not(:disabled),
+.abertura__botao:active:not(:disabled) {
     transform: translateY(1px);
     box-shadow: 0 2px 0 #092615;
 }
@@ -221,6 +221,7 @@ h1 {
 
 button:disabled {
     background-color: gray;
+    cursor: not-allowed;
 }
 
 @media screen and (max-width: 1250px) {
